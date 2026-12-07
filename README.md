@@ -6,6 +6,14 @@ Aventura fan de cartas ambientada en una barriada cubana. Proyecto independiente
 
 La portada incluye el SVG original **SERGIO DEV** reutilizado desde [CubaLife-Simulator](https://github.com/SergioOficial/CubaLife-Simulator), en `assets/sergio-dev.svg`. Se conserva el arte original y se muestra como presentación del estudio.
 
+## 📲 Instalar en Android
+
+<a href="https://github.com/SergioOficial/Duelistas-Cuba/releases/download/v0.1.0-beta.1/Duelistas-de-Cuba.apk"><img src="https://img.shields.io/badge/⬇️_DESCARGAR_APK-Instalar_en_Android-28a745?style=for-the-badge&logo=android&logoColor=white" alt="Descargar e instalar Duelistas de Cuba para Android"></a>
+
+**[⬇️ DESCARGAR DUELISTAS DE CUBA (APK)](https://github.com/SergioOficial/Duelistas-Cuba/releases/download/v0.1.0-beta.1/Duelistas-de-Cuba.apk)**
+
+También puedes consultar [todas las versiones y sus archivos](https://github.com/SergioOficial/Duelistas-Cuba/releases). Esta es una beta de depuración: Android puede pedirte autorización para instalar aplicaciones descargadas desde el navegador.
+
 ## Jugar en la web
 1. Publica el repositorio con GitHub Pages (Settings → Pages → Deploy from a branch → main → /root).
 2. Abre la web con HTTPS. Entra en **Modo historia** o inicia un **Duelo contra NPC**.
