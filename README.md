@@ -2,44 +2,39 @@
 
 Aventura fan de cartas ambientada en una barriada cubana. Proyecto independiente, no oficial ni afiliado a Konami.
 
-## Abrir y jugar
-1. Abre el repositorio con GitHub Pages o ejecuta un servidor web estático en la carpeta.
-2. Entra al modo historia, recibe el mazo inicial y visita al anciano del parque.
-3. Usa **Constructor de mazos** para preparar entre 40 y 60 cartas (hasta 3 copias de cada una).
-4. En **Biblioteca** puedes buscar cartas por nombre, tipo, efecto o ID.
-5. El progreso y el mazo se guardan en el almacenamiento local del navegador.
+## Jugar
+1. Publica el repositorio con GitHub Pages (Settings → Pages → Deploy from a branch → main → /root).
+2. Abre la web con HTTPS. Entra en **Modo historia** o inicia un **Duelo contra NPC**.
+3. En el constructor prepara un mazo de 40 a 60 cartas, con un máximo de 3 copias por carta.
+4. En el duelo, toca una carta de tu mano para jugarla. Los monstruos se invocan en el campo; toca uno de tus monstruos y luego uno rival para atacar. Roba una vez por turno y termina el turno para que juegue el NPC.
+5. El progreso y el mazo se guardan en el navegador del dispositivo.
 
-## Duelo local entre dos dispositivos
-El apartado **Duelo por LAN** usa WebRTC DataChannel y permite intercambiar una oferta y una respuesta manualmente:
-- El anfitrión pulsa **Crear invitación**, copia el código y lo envía al otro jugador.
-- El invitado pega el código, pulsa **Procesar código** y devuelve la respuesta.
-- El anfitrión pega la respuesta y pulsa **Procesar código**.
-- Ambos deben mantener la página abierta. La conectividad depende del navegador y de la red; la señalización automática, sincronización completa del tablero y reconexión todavía están pendientes. El canal de datos de esta primera entrega demuestra el enlace, no debe confundirse con un multijugador terminado.
+## Funciones incluidas
+- Historia inicial: regalo de tus padres, barriada y duelo con el anciano.
+- Biblioteca con búsqueda y filtros por tipo.
+- Constructor de mazos y guardado local.
+- Duelo individual contra NPC con puntos de vida, robo, invocación normal, tributos básicos, ataques, cementerio y algunos efectos automatizados.
+- Agujero Trampa se activa automáticamente ante una invocación rival que cumpla su condición.
+- Aplicación web instalable y caché del menú/archivos principales para abrir la interfaz sin conexión después de la primera visita.
+
+## Limitaciones importantes
+Este proyecto ya permite jugar una partida individual básica, pero todavía **no es una implementación completa de las reglas oficiales de Yu-Gi-Oh!**. No están implementados todos los efectos, fases, cadenas, prioridades, posiciones de batalla/defensa, invocaciones especiales, cartas de Extra Deck ni el comportamiento completo de trampas.
+
+**Duelo por LAN:** la pantalla permite intercambiar señalización WebRTC, pero todavía no sincroniza las acciones ni el estado de un duelo entre los dos dispositivos. Por tanto, no debe anunciarse como multijugador terminado.
+
+La campaña actual es una introducción corta con un primer rival; faltan más barrios, NPC, recompensas y progresión.
 
 ## Base de cartas
-La biblioteca usa metadatos e imágenes de [YGOPRODeck API v7](https://ygoprodeck.com/api-guide/). Se intenta cargar primero `assets/data/cards.json`, luego la API online y finalmente un conjunto de muestra si no hay conexión.
-
-Genera el catálogo local completo con:
+La biblioteca intenta cargar primero `assets/data/cards.json`, luego la API de [YGOPRODeck](https://ygoprodeck.com/api-guide/) y, si no hay conexión, usa un conjunto de muestra. Ejecuta:
 
 ```bash
 python scripts/sync_cards.py --output assets/data/cards.json
 ```
 
-GitHub Actions ejecuta la sincronización programada y guarda el JSON como artefacto de 30 días. El archivo no se incluye automáticamente en Pages para evitar un commit gigante y mantener el repositorio ligero.
+El workflow programado descarga el catálogo completo como artefacto de GitHub Actions. El artefacto no se publica automáticamente en GitHub Pages.
 
-## Estado honesto del proyecto
-- [x] Interfaz web adaptable a móvil.
-- [x] Historia inicial con regalo de los padres y primer rival.
-- [x] Duelo contra NPC con mano, campo, puntos de vida y turnos.
-- [x] Constructor local de mazos y guardado de progreso.
-- [x] Biblioteca y sincronizador del catálogo.
-- [x] Prototipo de conexión WebRTC entre navegadores.
-- [ ] Motor completo de reglas oficiales: fases, posiciones, cadenas, prioridades, invocaciones especiales y efectos individuales.
-- [ ] Multijugador LAN terminado: sincronización autoritativa del duelo, selección de mazo de ambos jugadores, reconexión y pruebas reales en dos móviles.
-- [ ] Historia extensa con NPCs, barrios, recompensas, tiendas y cartas desbloqueables.
-- [ ] Empaquetado Android y APK probada.
+## Verificación
+GitHub Actions comprueba sintaxis de JavaScript/Python y estructura del proyecto. Un workflow verde no sustituye las pruebas reales en navegador y en dos móviles.
 
-La conexión LAN actual es una base técnica de señalización manual; no se presenta como un duelo multijugador funcional hasta implementar y probar la sincronización de partidas.
-
-## Licencias y marcas
-Yu-Gi-Oh!, sus nombres, cartas e ilustraciones pertenecen a sus respectivos titulares. Las imágenes y metadatos son servidos por sus fuentes originales; revisa sus condiciones de uso antes de redistribuir. No se incluyen imágenes de cartas en el repositorio. Este proyecto es un fan project no oficial.
+## Créditos y marcas
+Yu-Gi-Oh!, sus nombres, cartas e ilustraciones pertenecen a sus respectivos titulares. Las imágenes y metadatos de cartas se obtienen de sus fuentes originales; consulta sus condiciones antes de redistribuir. Este es un proyecto fan no oficial.
