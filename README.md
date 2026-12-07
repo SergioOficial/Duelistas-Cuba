@@ -1,34 +1,45 @@
 # ⚔️ Duelistas de Cuba
 
-Proyecto fan no oficial de aventura de cartas y duelos. La versión actual es una **demo web jugable contra NPC**, no todavía el juego final LAN ni un APK.
+Aventura fan de cartas ambientada en una barriada cubana. Proyecto independiente, no oficial ni afiliado a Konami.
 
-## Probar la demo
-Abre `index.html` desde un servidor web estático (GitHub Pages, por ejemplo). En el menú:
-1. **Continuar historia** para iniciar el regalo del mazo y el encuentro con el anciano.
-2. **Duelo rápido vs NPC** para probar directamente el tablero.
-3. **Colección de cartas** para buscar por nombre, efecto o categoría.
+## Abrir y jugar
+1. Abre el repositorio con GitHub Pages o ejecuta un servidor web estático en la carpeta.
+2. Entra al modo historia, recibe el mazo inicial y visita al anciano del parque.
+3. Usa **Constructor de mazos** para preparar entre 40 y 60 cartas (hasta 3 copias de cada una).
+4. En **Biblioteca** puedes buscar cartas por nombre, tipo, efecto o ID.
+5. El progreso y el mazo se guardan en el almacenamiento local del navegador.
 
-El primer prototipo permite robar, invocar monstruos en zonas, atacar monstruos rivales y reducir puntos de vida. Es una implementación parcial: todavía no aplica todas las reglas oficiales, cadenas, tributos, posiciones de defensa, efectos complejos ni reglas de torneo. Las magias y trampas aparecen en la mano, pero sus efectos no están implementados todavía.
+## Duelo local entre dos dispositivos
+El apartado **Duelo por LAN** usa WebRTC DataChannel y permite intercambiar una oferta y una respuesta manualmente:
+- El anfitrión pulsa **Crear invitación**, copia el código y lo envía al otro jugador.
+- El invitado pega el código, pulsa **Procesar código** y devuelve la respuesta.
+- El anfitrión pega la respuesta y pulsa **Procesar código**.
+- Ambos deben mantener la página abierta. La conectividad depende del navegador y de la red; la señalización automática, sincronización completa del tablero y reconexión todavía están pendientes. El canal de datos de esta primera entrega demuestra el enlace, no debe confundirse con un multijugador terminado.
 
-## Catálogo de cartas
-Fuente de metadatos: [YGOPRODeck API v7](https://ygoprodeck.com/api-guide/).
-- El navegador intenta primero cargar `assets/data/cards.json`.
-- Si no está disponible, intenta consultar la API en línea.
-- Si tampoco hay conexión, usa un pequeño conjunto de cartas de demostración.
-- Para generar la base completa local: `python scripts/sync_cards.py --output assets/data/cards.json`.
-- GitHub Actions permite actualizarla y guardar el JSON como artefacto.
+## Base de cartas
+La biblioteca usa metadatos e imágenes de [YGOPRODeck API v7](https://ygoprodeck.com/api-guide/). Se intenta cargar primero `assets/data/cards.json`, luego la API online y finalmente un conjunto de muestra si no hay conexión.
 
-Las imágenes se sirven desde las direcciones incluidas en los datos; no se copian masivamente al repositorio.
+Genera el catálogo local completo con:
 
-## Desarrollo pendiente
-- Motor completo de reglas y efectos de cartas.
-- Progreso persistente, NPCs, economía, recompensas y constructor de mazos.
-- Multijugador LAN real entre dispositivos (anfitrión, conexión, sincronización y reconexión).
-- Empaquetado Android y APK firmada.
-- Pruebas de juego en dispositivos reales.
+```bash
+python scripts/sync_cards.py --output assets/data/cards.json
+```
 
-## Automatización
-El workflow **Verificar Duelistas de Cuba** comprueba sintaxis de JavaScript y Python y la estructura básica. **Actualizar base de cartas** descarga el catálogo completo y lo publica como artefacto de Actions.
+GitHub Actions ejecuta la sincronización programada y guarda el JSON como artefacto de 30 días. El archivo no se incluye automáticamente en Pages para evitar un commit gigante y mantener el repositorio ligero.
 
-## Aviso legal
-Yu-Gi-Oh!, sus nombres, cartas e ilustraciones pertenecen a sus titulares. Este es un proyecto fan independiente, no oficial ni afiliado a Konami. El acceso a datos e imágenes depende de las condiciones de sus fuentes y de los derechos aplicables. Mantén cualquier material de terceros conforme a sus licencias.
+## Estado honesto del proyecto
+- [x] Interfaz web adaptable a móvil.
+- [x] Historia inicial con regalo de los padres y primer rival.
+- [x] Duelo contra NPC con mano, campo, puntos de vida y turnos.
+- [x] Constructor local de mazos y guardado de progreso.
+- [x] Biblioteca y sincronizador del catálogo.
+- [x] Prototipo de conexión WebRTC entre navegadores.
+- [ ] Motor completo de reglas oficiales: fases, posiciones, cadenas, prioridades, invocaciones especiales y efectos individuales.
+- [ ] Multijugador LAN terminado: sincronización autoritativa del duelo, selección de mazo de ambos jugadores, reconexión y pruebas reales en dos móviles.
+- [ ] Historia extensa con NPCs, barrios, recompensas, tiendas y cartas desbloqueables.
+- [ ] Empaquetado Android y APK probada.
+
+La conexión LAN actual es una base técnica de señalización manual; no se presenta como un duelo multijugador funcional hasta implementar y probar la sincronización de partidas.
+
+## Licencias y marcas
+Yu-Gi-Oh!, sus nombres, cartas e ilustraciones pertenecen a sus respectivos titulares. Las imágenes y metadatos son servidos por sus fuentes originales; revisa sus condiciones de uso antes de redistribuir. No se incluyen imágenes de cartas en el repositorio. Este proyecto es un fan project no oficial.
