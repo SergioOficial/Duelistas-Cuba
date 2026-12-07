@@ -28,19 +28,19 @@ También se compila automáticamente cuando se publica una etiqueta `v*`. Esta p
 [Ver compilaciones de Android](https://github.com/SergioOficial/Duelistas-Cuba/actions) · [Ver lanzamientos](https://github.com/SergioOficial/Duelistas-Cuba/releases)
 
 ## Funciones incluidas
-- Historia inicial: regalo de tus padres, barriada y duelo con el anciano.
+- Campaña ampliada: regalo inicial, parque, cancha, rival del barrio y preparación del torneo. Los capítulos nuevos ya están integrados, pero varios encuentros reutilizan el motor de duelo actual.
 - Biblioteca con búsqueda y filtros por tipo.
 - Constructor de mazos y guardado local.
-- Duelo individual contra NPC con puntos de vida, robo, invocación normal, tributos básicos, ataques, cementerio y algunos efectos automatizados.
+- Duelo individual contra NPC con puntos de vida, robo, invocación normal, tributos básicos, ataques por turno, cementerio y efectos automatizados parciales. El combate reconoce monstruos boca abajo en defensa simplificada.
 - Aplicación web instalable y caché del menú/archivos principales para abrir la interfaz sin conexión después de la primera visita.
 - APK Android generada por Actions.
 
 ## Limitaciones importantes
 Este proyecto ya permite jugar una partida individual básica, pero todavía **no es una implementación completa de las reglas oficiales de Yu-Gi-Oh!**. No están implementados todos los efectos, fases, cadenas, prioridades, posiciones de batalla/defensa, invocaciones especiales, cartas de Extra Deck ni el comportamiento completo de trampas.
 
-**Duelo por LAN:** la pantalla permite intercambiar señalización WebRTC, pero todavía no sincroniza las acciones ni el estado de un duelo entre los dos dispositivos. Por tanto, no debe anunciarse como multijugador terminado.
+**Duelo por LAN:** todavía permite intercambiar señalización WebRTC, pero no sincroniza las jugadas ni implementa un duelo PvP completo entre dos dispositivos. No está terminado.
 
-La campaña actual es una introducción corta con un primer rival; faltan más barrios, NPC, recompensas y progresión. El primer APK es una beta de prueba, no una versión final.
+La campaña tiene ahora más capítulos narrativos, pero aún faltan barrios explorables, NPC con mazos y diálogos propios, recompensas reales y progresión persistente. El primer APK es una beta de prueba, no una versión final.
 
 ## Base de cartas
 La biblioteca intenta cargar primero `assets/data/cards.json`, luego la API de [YGOPRODeck](https://ygoprodeck.com/api-guide/) y, si no hay conexión, usa un conjunto de muestra. Ejecuta:
