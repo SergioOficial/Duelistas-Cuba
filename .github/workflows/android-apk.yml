@@ -47,9 +47,174 @@ jobs:
       - name: Instalar Capacitor
         run: npm install --no-audit --no-fund
 
-      - name: Generar proyecto Android
+      - name: Generar proyecto Android con servidor LAN nativo
         run: |
           npx cap add android
+          mkdir -p android/app/src/main/java/com/sergiooficial/duelistascuba
+          cat > android/app/src/main/java/com/sergiooficial/duelistascuba/MainActivity.java <<'JAVA'
+          package com.sergiooficial.duelistascuba;
+          import com.getcapacitor.BridgeActivity;
+          public class MainActivity extends BridgeActivity {
+            @Override
+            public void onCreate(android.os.Bundle savedInstanceState) {
+              registerPlugin(LocalLanPlugin.class);
+              super.onCreate(savedInstanceState);
+            }
+          }
+          JAVA
+          cat > android/app/src/main/java/com/sergiooficial/duelistascuba/LocalLanPlugin.java <<'JAVA'
+          package com.sergiooficial.duelistascuba;
+          import com.getcapacitor.*;
+          import com.getcapacitor.annotation.*;
+          import java.io.*;
+          import java.net.*;
+          import java.util.*;
+          import org.json.JSONObject;
+
+          @CapacitorPlugin(name = "LocalLan")
+          public class LocalLanPlugin extends Plugin {
+            private volatile ServerSocket server;
+            private volatile Socket socket;
+            private volatile PrintWriter writer;
+            private volatile boolean running = false;
+            private Thread worker;
+            private int activePort = 43123;
+
+            @PluginMethod public void startHost(PluginCall call) {
+              stopSockets();
+              int port = call.getInt("port", 43123);
+              try {
+                server = new ServerSocket();
+                server.setReuseAddress(true);
+                server.bind(new InetSocketAddress("0.0.0.0", port));
+                activePort = port;
+                running = true;
+                JSObject result = new JSObject();
+                result.put("ip", findWifiAddress());
+                result.put("port", port);
+                call.resolve(result);
+                worker = new Thread(() -> {
+                  try {
+                    Socket accepted = server.accept();
+                    attach(accepted);
+                  } catch (Exception e) {
+                    if (running) notifyListeners("lanError", event("message", e.getMessage()));
+                  }
+                }, "Duelistas-LAN-Host");
+                worker.start();
+              } catch (Exception e) {
+                stopSockets();
+                call.reject("No se pudo abrir el puerto " + port + ": " + e.getMessage(), e);
+              }
+            }
+
+            @PluginMethod public void joinHost(PluginCall call) {
+              stopSockets();
+              String host = call.getString("host", "");
+              int port = call.getInt("port", 43123);
+              if (host.trim().isEmpty() || port < 1 || port > 65535) {
+                call.reject("IP o puerto no válido"); return;
+              }
+              running = true;
+              worker = new Thread(() -> {
+                try {
+                  Socket client = new Socket();
+                  client.connect(new InetSocketAddress(host.trim(), port), 10000);
+                  attach(client);
+                  JSObject result = new JSObject();
+                  result.put("connected", true);
+                  call.resolve(result);
+                } catch (Exception e) {
+                  running = false;
+                  call.reject("No se pudo conectar: " + e.getMessage(), e);
+                }
+              }, "Duelistas-LAN-Client");
+              worker.start();
+            }
+
+            private void attach(Socket connected) throws Exception {
+              socket = connected;
+              writer = new PrintWriter(new OutputStreamWriter(socket.getOutputStream(), "UTF-8"), true);
+              JSObject event = new JSObject();
+              event.put("address", socket.getInetAddress().getHostAddress());
+              notifyListeners("lanConnected", event);
+              worker = new Thread(() -> readLoop(socket), "Duelistas-LAN-Reader");
+              worker.start();
+            }
+
+            private void readLoop(Socket current) {
+              try (BufferedReader input = new BufferedReader(new InputStreamReader(current.getInputStream(), "UTF-8"))) {
+                String line;
+                while (running && (line = input.readLine()) != null) {
+                  try {
+                    JSObject event = new JSObject();
+                    event.put("data", new JSObject(line));
+                    notifyListeners("lanMessage", event);
+                  } catch (Exception ignored) {}
+                }
+              } catch (Exception e) {
+                if (running) notifyListeners("lanError", event("message", e.getMessage()));
+              } finally {
+                if (current == socket) {
+                  socket = null; writer = null;
+                  notifyListeners("lanDisconnected", new JSObject());
+                }
+              }
+            }
+
+            @PluginMethod public void send(PluginCall call) {
+              PrintWriter out = writer;
+              if (out == null || socket == null || socket.isClosed()) {
+                call.reject("No hay un dispositivo conectado"); return;
+              }
+              try {
+                Object data = call.getData().opt("data");
+                if (data == null || data == JSONObject.NULL) data = new JSONObject();
+                synchronized (out) {
+                  out.println(data.toString());
+                  if (out.checkError()) throw new IOException("Error escribiendo en el socket");
+                }
+                call.resolve();
+              } catch (Exception e) { call.reject("No se pudo enviar el mensaje: " + e.getMessage(), e); }
+            }
+
+            @PluginMethod public void stop(PluginCall call) {
+              stopSockets();
+              call.resolve();
+            }
+
+            private JSObject event(String key, String value) {
+              JSObject o = new JSObject(); o.put(key, value == null ? "Error desconocido" : value); return o;
+            }
+            private String findWifiAddress() {
+              try {
+                Enumeration<NetworkInterface> interfaces = NetworkInterface.getNetworkInterfaces();
+                while (interfaces.hasMoreElements()) {
+                  NetworkInterface ni = interfaces.nextElement();
+                  if (!ni.isUp() || ni.isLoopback()) continue;
+                  Enumeration<InetAddress> addresses = ni.getInetAddresses();
+                  while (addresses.hasMoreElements()) {
+                    InetAddress a = addresses.nextElement();
+                    if (a instanceof Inet4Address && !a.isLoopbackAddress() && a.isSiteLocalAddress())
+                      return a.getHostAddress();
+                  }
+                }
+              } catch (Exception ignored) {}
+              return "IP no disponible";
+            }
+            private synchronized void stopSockets() {
+              running = false;
+              try { if (socket != null) socket.close(); } catch (Exception ignored) {}
+              try { if (server != null) server.close(); } catch (Exception ignored) {}
+              socket = null; server = null; writer = null;
+            }
+            @Override protected void handleOnDestroy() {
+              stopSockets();
+              super.handleOnDestroy();
+            }
+          }
+          JAVA
+          sed -i '/<application/i\    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />' android/app/src/main/AndroidManifest.xml
           npx cap sync android
 
       - name: Compilar APK de depuración instalable
