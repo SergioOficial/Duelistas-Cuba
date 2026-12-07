@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" role="img" aria-labelledby="title desc">
+<title id="title">SERGIO DEV</title><desc id="desc">Letras de neón cian y magenta rodeadas de llamas eléctricas y chispas sobre fondo oscuro.</desc>
+<defs>
+ <radialGradient id="bg"><stop stop-color="#172d30"/><stop offset="1" stop-color="#05090d"/></radialGradient>
+ <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7ff"/><stop offset=".25" stop-color="#8dfaff"/><stop offset=".55" stop-color="#00d9ff"/><stop offset=".78" stop-color="#ed4cff"/><stop offset="1" stop-color="#ffb5f8"/></linearGradient>
+ <linearGradient id="fire" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ff4dcb"/><stop offset=".48" stop-color="#7b4dff"/><stop offset="1" stop-color="#50efff"/></linearGradient>
+ <filter id="glow" x="-60%" y="-80%" width="220%" height="260%"><feGaussianBlur stdDeviation="22" result="b"/><feColorMatrix in="b" values="1 0 0 0 .1 0 1 0 0 .0 0 0 1 0 .3 0 0 0 1 0" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect width="1080" height="1920" fill="url(#bg)"/>
+<g opacity=".4" fill="none" stroke="url(#fire)" stroke-width="7" filter="url(#soft)">
+ <path d="M90 820 Q25 710 110 610 Q75 740 180 770 Q115 640 225 520 Q185 710 280 785"/>
+ <path d="M990 820 Q1055 710 970 610 Q1005 740 900 770 Q965 640 855 520 Q895 710 800 785"/>
+ <path d="M150 1120 Q60 1000 150 890 Q120 1030 250 1080 M930 1120 Q1020 1000 930 890 Q960 1030 830 1080"/>
+</g>
+<g fill="#68f4ff" opacity=".9"><circle cx="190" cy="680" r="5"/><circle cx="850" cy="620" r="4"/><circle cx="260" cy="1210" r="5"/><circle cx="810" cy="1160" r="6"/><circle cx="370" cy="560" r="3"/><circle cx="720" cy="1340" r="4"/></g>
+<g filter="url(#glow)" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" letter-spacing="13">
+ <text x="540" y="900" font-size="120" fill="url(#neon)" stroke="#8afaff" stroke-width="2">SERGIO</text>
+ <text x="540" y="1050" font-size="140" fill="url(#neon)" stroke="#f36bff" stroke-width="2">DEV</text>
+</g>
+<g fill="none" stroke="url(#fire)" stroke-width="8" stroke-linecap="round" filter="url(#glow)">
+ <path d="M170 960 Q90 850 175 765 Q150 890 250 900 M910 960 Q990 850 905 765 Q930 890 830 900"/>
+ <path d="M330 1130 Q270 1050 330 990 M750 1130 Q810 1050 750 990"/>
+</g>
+<text x="540" y="1205" fill="#b7e9e9" font-family="Arial,sans-serif" font-size="27" letter-spacing="9" text-anchor="middle">CREANDO NUEVAS HISTORIAS</text>
+</svg>
