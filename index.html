@@ -1,57 +1,17 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101426">
-  <meta name="description" content="Duelistas de Cuba: colección y duelos de cartas.">
-  <title>Duelistas de Cuba</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101426">
+<title>Duelistas de Cuba</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="./"><span class="brand-mark">⚔</span><span>DUELISTAS <small>DE CUBA</small></span></a>
-    <span id="db-status" class="status">Preparando colección…</span>
-  </header>
-  <main>
-    <section class="hero">
-      <div>
-        <p class="eyebrow">TU AVENTURA COMIENZA AQUÍ</p>
-        <h1>Tu colección.<br><span>Tus duelos.</span></h1>
-        <p class="hero-copy">Explora cartas, descubre arquetipos y prepara tu primer mazo.</p>
-      </div>
-      <div class="hero-emblem" aria-hidden="true">遊</div>
-    </section>
-    <section class="toolbar" aria-label="Buscar cartas">
-      <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Buscar por nombre, efecto o ID…" autocomplete="off"></label>
-      <select id="category" aria-label="Categoría">
-        <option value="all">Todas las categorías</option>
-        <option value="monster">Monstruos</option>
-        <option value="normal">Monstruos normales</option>
-        <option value="effect">Monstruos de efecto</option>
-        <option value="fusion">Fusión</option>
-        <option value="synchro">Sincronía</option>
-        <option value="xyz">Xyz</option>
-        <option value="pendulum">Péndulo</option>
-        <option value="link">Enlace</option>
-        <option value="ritual">Ritual</option>
-        <option value="spell">Magias</option>
-        <option value="trap">Trampas</option>
-      </select>
-    </section>
-    <section class="collection-head">
-      <div><p class="eyebrow">ARCHIVO DE CARTAS</p><h2>Biblioteca</h2></div>
-      <span id="result-count" class="count">0 cartas</span>
-    </section>
-    <div id="notice" class="notice">Cargando datos… Si ya descargaste cards.json, colócalo en assets/data/.</div>
-    <section id="cards" class="cards" aria-live="polite"></section>
-    <div class="load-row"><button id="load-more" class="load-more" hidden>Mostrar más cartas</button></div>
-  </main>
-  <dialog id="card-dialog" class="card-dialog">
-    <button id="close-dialog" class="close-dialog" aria-label="Cerrar">×</button>
-    <div id="card-detail"></div>
-  </dialog>
-  <footer>DUELISTAS DE CUBA <span>•</span> PROYECTO FAN NO OFICIAL</footer>
-  <script src="app.js"></script>
-</body>
-</html>
+<header class="topbar"><a class="brand" href="./"><span class="brand-mark">⚔</span><span>DUELISTAS <small>DE CUBA</small></span></a><span id="db-status" class="status">Cargando cartas…</span></header>
+<main>
+<section id="home" class="hero"><div><p class="eyebrow">TU AVENTURA COMIENZA AQUÍ</p><h1>La barriada<br><span>te espera.</span></h1><p class="hero-copy">Recibe tu primer mazo, conoce a los duelistas del barrio y demuestra lo que sabes.</p><div class="home-actions"><button id="story-start" class="primary">Continuar historia</button><button id="quick-duel" class="secondary">Duelo rápido vs NPC</button><button id="open-library" class="secondary">Colección de cartas</button></div></div><div class="hero-emblem">遊</div></section>
+<section id="story" class="panel hidden"><div class="section-head"><div><p class="eyebrow">MODO HISTORIA</p><h2 id="story-title">Un regalo de tus padres</h2></div><button class="text-button" data-home>← Menú</button></div><p id="story-text" class="story-text"></p><div id="story-choices" class="choices"></div></section>
+<section id="library" class="panel hidden"><div class="section-head"><div><p class="eyebrow">TU COLECCIÓN</p><h2>Biblioteca de cartas</h2></div><button class="text-button" data-home>← Menú</button></div><div class="toolbar"><input id="search" type="search" placeholder="Buscar nombre, efecto o ID…"><select id="category"><option value="all">Todas</option><option value="monster">Monstruos</option><option value="spell">Magias</option><option value="trap">Trampas</option></select></div><p id="library-count" class="muted"></p><div id="cards" class="cards"></div><button id="load-more" class="secondary hidden">Mostrar más</button></section>
+<section id="duel" class="panel hidden"><div class="duel-top"><button class="text-button" id="leave-duel">✕ Salir</button><div class="turn-label" id="turn-label">Tu turno</div><div class="lp enemy-lp">NPC <b id="enemy-lp">4000</b> LP</div></div><div class="opponent"><div class="avatar">♟</div><div><b id="enemy-name">Duelista del barrio</b><small id="enemy-line">Preparado para el duelo</small></div></div><div class="field"><div class="field-label">CAMPO DEL RIVAL</div><div id="enemy-zones" class="zones"></div><div class="field-divider"></div><div class="field-label">TU CAMPO</div><div id="player-zones" class="zones"></div></div><div class="player-stats"><div><b id="player-lp">4000</b><small>TUS LP</small></div><div><b id="deck-count">0</b><small>MAZO</small></div><div><b id="grave-count">0</b><small>CEMENTERIO</small></div></div><div class="hand-title">TU MANO <span id="hand-count"></span></div><div id="hand" class="hand"></div><div class="duel-actions"><button id="draw" class="secondary">Robar</button><button id="end-turn" class="primary">Terminar turno</button><button id="direct-attack" class="secondary">Ataque directo</button></div><p id="duel-log" class="duel-log" aria-live="polite">Elige una carta de tu mano.</p></section>
+</main>
+<dialog id="card-dialog" class="card-dialog"><button id="close-dialog" class="close-dialog">×</button><div id="card-detail"></div></dialog>
+<footer>DUELISTAS DE CUBA · PROYECTO FAN NO OFICIAL</footer><script src="app.js"></script>
+</body></html>
