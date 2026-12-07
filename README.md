@@ -37,16 +37,16 @@ También se compila automáticamente cuando se publica una etiqueta `v*`. Esta p
 
 ## Funciones incluidas
 - Campaña ampliada: regalo inicial, parque, cancha, rival del barrio y preparación del torneo. Los capítulos nuevos ya están integrados, pero varios encuentros reutilizan el motor de duelo actual.
-- Biblioteca con búsqueda y filtros por tipo.
+- Biblioteca con búsqueda y filtros por tipo; las descripciones se traducen al español al abrir cada carta cuando el servicio de traducción está disponible. Las imágenes originales se mantienen.
 - Constructor de mazos y guardado local.
-- Duelo individual contra NPC con puntos de vida, robo, invocación normal, tributos básicos, ataques por turno, cementerio y efectos automatizados parciales. El combate reconoce monstruos boca abajo en defensa simplificada.
+- Duelo individual contra NPC con campo ampliado, puntos de vida, robo, invocación normal, tributos básicos, ataques por turno, cementerio y efectos automatizados parciales. Incluye tutorial interactivo dentro de una partida.
 - Aplicación web instalable y caché del menú/archivos principales para abrir la interfaz sin conexión después de la primera visita.
 - APK Android generada por Actions.
 
 ## Limitaciones importantes
 Este proyecto ya permite jugar una partida individual básica, pero todavía **no es una implementación completa de las reglas oficiales de Yu-Gi-Oh!**. No están implementados todos los efectos, fases, cadenas, prioridades, posiciones de batalla/defensa, invocaciones especiales, cartas de Extra Deck ni el comportamiento completo de trampas.
 
-**Duelo por LAN:** todavía permite intercambiar señalización WebRTC, pero no sincroniza las jugadas ni implementa un duelo PvP completo entre dos dispositivos. No está terminado.
+**Duelo por LAN:** el prototipo actual solo intercambia señalización WebRTC y no sincroniza jugadas. El modo clásico de anfitrión con IP:puerto y conexión directa por Wi-Fi requiere un servicio TCP nativo en Android; no se debe presentar el intercambio actual de códigos como un LAN terminado.
 
 La campaña tiene ahora más capítulos narrativos, pero aún faltan barrios explorables, NPC con mazos y diálogos propios, recompensas reales y progresión persistente. El primer APK es una beta de prueba, no una versión final.
 
