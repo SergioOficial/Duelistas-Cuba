@@ -12,6 +12,7 @@
     "@capacitor/core": "latest"
   },
   "devDependencies": {
-    "@capacitor/cli": "latest"
+    "@capacitor/cli": "latest",
+    "esbuild": "^0.25.0"
   }
 }
