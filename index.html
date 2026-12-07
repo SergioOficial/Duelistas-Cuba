@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101426">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101426"><link rel="icon" type="image/jpeg" href="IMG-20261207-WA0041.jpg"><link rel="apple-touch-icon" href="IMG-20261207-WA0041.jpg"><link rel="manifest" href="manifest.webmanifest">
 <meta name="description" content="Aventura de cartas y duelos ambientada en Cuba. Construye tu mazo, explora la barriada y reta a tus amigos.">
 <title>Duelistas de Cuba</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="./"><span class="brand-mark">⚔</span><span>DUELISTAS <small>DE CUBA</small></span></a><span id="db-status" class="status">Cargando cartas…</span></header>
+<header class="topbar"><a class="brand" href="./"><img class="brand-mark" src="IMG-20261207-WA0041.jpg" alt="Duelistas de Cuba"><span>DUELISTAS <small>DE CUBA</small></span></a><span id="db-status" class="status">Cargando cartas…</span></header>
 <main>
 <section id="home" class="hero"><div><p class="eyebrow">TU AVENTURA COMIENZA AQUÍ</p><h1>La barriada<br><span>te espera.</span></h1><p class="hero-copy">Recibe tu primer mazo, conoce a los duelistas del barrio y demuestra lo que sabes.</p><div class="home-actions"><button id="story-start" class="primary">Modo historia</button><button id="quick-duel" class="secondary">Duelo contra NPC</button><button id="open-library" class="secondary">Biblioteca de cartas</button><button id="open-deck" class="secondary">Constructor de mazos</button><button id="open-lan" class="secondary">Duelo por LAN</button></div><p id="save-status" class="muted">Tu progreso se guarda en este dispositivo.</p></div><div class="hero-emblem">遊</div></section>
 <section id="story" class="panel hidden"><div class="section-head"><div><p class="eyebrow">MODO HISTORIA</p><h2 id="story-title">Un regalo de tus padres</h2></div><button class="text-button" data-home>← Menú</button></div><p id="story-text" class="story-text"></p><div id="story-choices" class="choices"></div></section>
