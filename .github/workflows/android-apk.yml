@@ -47,7 +47,7 @@ jobs:
       - name: Instalar Capacitor y preparar puente LAN
         run: |
           npm install --no-audit --no-fund
-          npx esbuild lan-bridge.js --bundle --format=iife --outfile=www/lan-bridge.js
+          npx esbuild lan-bridge.js --bundle --format=esm --outfile=www/lan-bridge.js
 
       - name: Generar proyecto Android con servidor LAN nativo
         run: |
