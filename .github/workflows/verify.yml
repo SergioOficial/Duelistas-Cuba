@@ -1,0 +1,32 @@
+name: Verificar Duelistas de Cuba
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar JavaScript
+        run: node --check app.js
+      - name: Validar importador Python
+        run: python -m py_compile scripts/sync_cards.py
+      - name: Verificar estructura web
+        run: |
+          test -s index.html
+          test -s styles.css
+          test -s app.js
+          test -s README.md
