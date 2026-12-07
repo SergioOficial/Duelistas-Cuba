@@ -66,3 +66,7 @@ body.in-game main{padding-bottom:12px}
 @media(max-width:560px){main{width:100%;margin:7px auto 0}.hero,.panel{border-radius:14px;padding:18px}.hero{min-height:100%}.home-actions>*{flex:1 1 100%}.nav-item{font-size:9px}.bottom-nav{gap:0}.splash img{width:84vw}}
 
 .download-progress:not([style*="100%"]){animation:downloadPulse 1.4s ease-in-out infinite alternate}@keyframes downloadPulse{from{opacity:.55}to{opacity:1}}
+
+/* El duelo ocupa toda la altura útil; la barra inferior vuelve al salir. */
+body.in-duel{padding-bottom:0}
+body.in-duel .bottom-nav{display:none}
