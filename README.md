@@ -2,27 +2,45 @@
 
 Aventura fan de cartas ambientada en una barriada cubana. Proyecto independiente, no oficial ni afiliado a Konami.
 
-## Jugar
+## Presentación
+
+La portada incluye el SVG original **SERGIO DEV** reutilizado desde [CubaLife-Simulator](https://github.com/SergioOficial/CubaLife-Simulator), en `assets/sergio-dev.svg`. Se conserva el arte original y se muestra como presentación del estudio.
+
+## Jugar en la web
 1. Publica el repositorio con GitHub Pages (Settings → Pages → Deploy from a branch → main → /root).
 2. Abre la web con HTTPS. Entra en **Modo historia** o inicia un **Duelo contra NPC**.
 3. En el constructor prepara un mazo de 40 a 60 cartas, con un máximo de 3 copias por carta.
 4. En el duelo, toca una carta de tu mano para jugarla. Los monstruos se invocan en el campo; toca uno de tus monstruos y luego uno rival para atacar. Roba una vez por turno y termina el turno para que juegue el NPC.
 5. El progreso y el mazo se guardan en el navegador del dispositivo.
 
+## Primer APK Android
+
+El workflow **Android APK - Primer lanzamiento** genera una APK instalable mediante GitHub Actions usando Capacitor y Android SDK.
+
+1. Abre la pestaña **Actions** del repositorio.
+2. Selecciona **Android APK - Primer lanzamiento**.
+3. Pulsa **Run workflow** en la rama `main`.
+4. Al terminar, la ejecución guarda el archivo `Duelistas-de-Cuba.apk` como artefacto y publica la primera versión beta `v0.1.0-beta.1) en **Releases**.
+5. Descarga `Duelistas-de-Cuba.apk) desde esa publicación e instálala en Android permitiendo la instalación desde esa fuente.
+
+También se compila automáticamente cuando se publica una etiqueta `v*`. Esta primera APK es de depuración para pruebas; no usa todavía una clave privada de firma de producción. No la distribuyas como versión estable.
+
+[Ver compilaciones de Android](https://github.com/SergioOficial/Duelistas-Cuba/actions) · [Ver lanzamientos](https://github.com/SergioOficial/Duelistas-Cuba/releases)
+
 ## Funciones incluidas
 - Historia inicial: regalo de tus padres, barriada y duelo con el anciano.
 - Biblioteca con búsqueda y filtros por tipo.
 - Constructor de mazos y guardado local.
 - Duelo individual contra NPC con puntos de vida, robo, invocación normal, tributos básicos, ataques, cementerio y algunos efectos automatizados.
-- Agujero Trampa se activa automáticamente ante una invocación rival que cumpla su condición.
 - Aplicación web instalable y caché del menú/archivos principales para abrir la interfaz sin conexión después de la primera visita.
+- APK Android generada por Actions.
 
 ## Limitaciones importantes
 Este proyecto ya permite jugar una partida individual básica, pero todavía **no es una implementación completa de las reglas oficiales de Yu-Gi-Oh!**. No están implementados todos los efectos, fases, cadenas, prioridades, posiciones de batalla/defensa, invocaciones especiales, cartas de Extra Deck ni el comportamiento completo de trampas.
 
 **Duelo por LAN:** la pantalla permite intercambiar señalización WebRTC, pero todavía no sincroniza las acciones ni el estado de un duelo entre los dos dispositivos. Por tanto, no debe anunciarse como multijugador terminado.
 
-La campaña actual es una introducción corta con un primer rival; faltan más barrios, NPC, recompensas y progresión.
+La campaña actual es una introducción corta con un primer rival; faltan más barrios, NPC, recompensas y progresión. El primer APK es una beta de prueba, no una versión final.
 
 ## Base de cartas
 La biblioteca intenta cargar primero `assets/data/cards.json`, luego la API de [YGOPRODeck](https://ygoprodeck.com/api-guide/) y, si no hay conexión, usa un conjunto de muestra. Ejecuta:
