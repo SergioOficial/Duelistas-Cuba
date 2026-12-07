@@ -46,7 +46,7 @@ También se compila automáticamente cuando se publica una etiqueta `v*`. Esta p
 ## Limitaciones importantes
 Este proyecto ya permite jugar una partida individual básica, pero todavía **no es una implementación completa de las reglas oficiales de Yu-Gi-Oh!**. No están implementados todos los efectos, fases, cadenas, prioridades, posiciones de batalla/defensa, invocaciones especiales, cartas de Extra Deck ni el comportamiento completo de trampas.
 
-**Duelo por LAN:** el prototipo actual solo intercambia señalización WebRTC y no sincroniza jugadas. El modo clásico de anfitrión con IP:puerto y conexión directa por Wi-Fi requiere un servicio TCP nativo en Android; no se debe presentar el intercambio actual de códigos como un LAN terminado.
+**Conexión LAN directa:** la APK Android incorpora un servidor TCP local. El anfitrión abre el puerto 43123 y muestra su IP; el invitado introduce IP y puerto para conectarse por el mismo router o punto de acceso Wi-Fi. La interfaz permite probar el intercambio de datos. La sincronización de manos, turnos y acciones de un duelo PvP todavía no está integrada, por lo que esta entrega prueba la conexión de red, no una partida PvP completa.
 
 La campaña tiene ahora más capítulos narrativos, pero aún faltan barrios explorables, NPC con mazos y diálogos propios, recompensas reales y progresión persistente. El primer APK es una beta de prueba, no una versión final.
 
