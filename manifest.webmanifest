@@ -1,0 +1,18 @@
+{
+  "name": "Duelistas de Cuba",
+  "short_name": "Duelistas",
+  "description": "Aventura de cartas y duelos ambientada en Cuba.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c1020",
+  "theme_color": "#101426",
+  "icons": [
+    {
+      "src": "IMG-20261207-WA0041.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
