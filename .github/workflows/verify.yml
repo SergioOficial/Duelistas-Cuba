@@ -24,6 +24,7 @@ jobs:
         run: |
           node --check app.js
           node --check advanced.js
+          node --check sw.js
       - name: Validar importador Python
         run: python -m py_compile scripts/sync_cards.py
       - name: Verificar estructura web
@@ -32,4 +33,6 @@ jobs:
           test -s styles.css
           test -s app.js
           test -s advanced.js
+          test -s sw.js
+          test -s manifest.webmanifest
           test -s README.md
