@@ -20,8 +20,8 @@ El workflow **Android APK - Primer lanzamiento** genera una APK instalable media
 1. Abre la pestaña **Actions** del repositorio.
 2. Selecciona **Android APK - Primer lanzamiento**.
 3. Pulsa **Run workflow** en la rama `main`.
-4. Al terminar, la ejecución guarda el archivo `Duelistas-de-Cuba.apk` como artefacto y publica la primera versión beta `v0.1.0-beta.1) en **Releases**.
-5. Descarga `Duelistas-de-Cuba.apk) desde esa publicación e instálala en Android permitiendo la instalación desde esa fuente.
+4. Al terminar, la ejecución guarda el archivo `Duelistas-de-Cuba.apk` como artefacto y publica la primera versión beta `v0.1.0-beta.1` en **Releases**.
+5. Descarga `Duelistas-de-Cuba.apk` desde esa publicación e instálala en Android permitiendo la instalación desde esa fuente.
 
 También se compila automáticamente cuando se publica una etiqueta `v*`. Esta primera APK es de depuración para pruebas; no usa todavía una clave privada de firma de producción. No la distribuyas como versión estable.
 
