@@ -36,3 +36,7 @@ jobs:
           test -s sw.js
           test -s manifest.webmanifest
           test -s README.md
+          test -s assets/sergio-dev.svg
+          python -m json.tool package.json > /dev/null
+          python -m json.tool capacitor.config.json > /dev/null
+          grep -q "workflow_dispatch" .github/workflows/android-apk.yml
