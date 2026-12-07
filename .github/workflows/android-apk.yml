@@ -41,11 +41,13 @@ jobs:
       - name: Preparar archivos web
         run: |
           mkdir -p www
-          cp index.html styles.css app.js advanced.js sw.js manifest.webmanifest IMG-20261207-WA0041.jpg www/
+          cp index.html styles.css app.js advanced.js downloads.js lan-bridge.js sw.js manifest.webmanifest IMG-20261207-WA0041.jpg www/
           if [ -d assets ]; then cp -R assets www/assets; fi
 
-      - name: Instalar Capacitor
-        run: npm install --no-audit --no-fund
+      - name: Instalar Capacitor y preparar puente LAN
+        run: |
+          npm install --no-audit --no-fund
+          npx esbuild lan-bridge.js --bundle --format=iife --outfile=www/lan-bridge.js
 
       - name: Generar proyecto Android con servidor LAN nativo
         run: |
