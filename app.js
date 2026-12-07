@@ -23,7 +23,7 @@ const sampleCards=[
 {name:"La Jinn the Mystical Genie of the Lamp",id:97590747,type:"Normal Monster",desc:"A genie of the lamp that is at the beck and call of its master.",atk:1800,def:1000,level:4,race:"Fiend",attribute:"DARK"},
 {name:"Axe Raider",id:48305365,type:"Normal Monster",desc:"An axe-wielding monster of tremendous strength and agility.",atk:1700,def:1150,level:4,race:"Warrior",attribute:"EARTH"},
 {name:"Ryu-Kishin",id:15303296,type:"Normal Monster",desc:"A wicked monster that makes its opponents tremble with fear.",atk:1000,def:500,level:3,race:"Fiend",attribute:"DARK"},
-{name:"Trap Hole",id:420696უბ,type:"Trap Card",desc:"When your opponent Normal or Flip Summons a monster with 1000 or more ATK: Target that monster; destroy that target.",atk:null,def:null},
+{name:"Trap Hole",id:42069682,type:"Trap Card",desc:"When your opponent Normal or Flip Summons a monster with 1000 or more ATK: Target that monster; destroy that target.",atk:null,def:null},
 {name:"Mirror Force",id:44095762,type:"Trap Card",desc:"When an opponent's monster declares an attack: Destroy all your opponent's Attack Position monsters.",atk:null,def:null},
 {name:"Dark Hole",id:53129443,type:"Spell Card",desc:"Destroy all monsters on the field.",atk:null,def:null},
 {name:"Mystical Space Typhoon",id:05318639,type:"Spell Card",desc:"Target 1 Spell/Trap on the field; destroy that target.",atk:null,def:null},
