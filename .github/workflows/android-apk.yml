@@ -256,9 +256,9 @@ jobs:
 
             Primera versión beta instalable para Android, generada automáticamente con GitHub Actions.
 
-            Incluye la aventura inicial, biblioteca de cartas, constructor de mazos y duelo individual básico contra NPC.
+            Incluye presentación SERGIO DEV al iniciar, navegación inferior por secciones, biblioteca descargable y reanudable, constructor de mazos, tutorial guiado y duelo PvP LAN por Wi-Fi local.
 
-            **Aviso:** es una beta. No incluye todavía sincronización real de duelos LAN ni todas las reglas y efectos oficiales. El APK de esta primera entrega es de depuración y no está firmado con una clave de publicación permanente.
+            **Aviso:** es una beta. El duelo LAN sincroniza las acciones básicas de ambos jugadores; no implementa todos los efectos ni todas las reglas oficiales. El APK es de depuración y no está firmado con una clave de publicación permanente.
           files: release/Duelistas-de-Cuba.apk
           draft: false
           prerelease: true
