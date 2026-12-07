@@ -1,0 +1,29 @@
+name: Actualizar base de cartas
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 7 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  download-database:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Descargar y clasificar cartas
+        run: python scripts/sync_cards.py --output assets/data/cards.json
+      - name: Guardar base como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: duelistas-cuba-card-database
+          path: assets/data/cards.json
+          if-no-files-found: error
+          retention-days: 30
