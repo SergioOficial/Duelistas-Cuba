@@ -214,7 +214,14 @@ jobs:
             }
           }
           JAVA
-          sed -i '/<application/i\    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />' android/app/src/main/AndroidManifest.xml
+          python - <<'PY'
+          from pathlib import Path
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          source = manifest.read_text()
+          permissions = '    <uses-permission android:name="android.permission.INTERNET" />\\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\\n    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />\\n'
+          source = source.replace('    <application', permissions + '    <application', 1)
+          manifest.write_text(source)
+          PY
           npx cap sync android
 
       - name: Compilar APK de depuración instalable
