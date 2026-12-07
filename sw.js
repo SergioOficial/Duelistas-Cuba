@@ -1,5 +1,5 @@
 const CACHE="duelistas-cuba-shell-v1";
-const FILES=["./","./index.html","./styles.css","./app.js","./advanced.js","./manifest.webmanifest","./IMG-20261207-WA0041.jpg"];
+const FILES=["./","./index.html","./styles.css","./app.js","./advanced.js","./downloads.js","./lan-bridge.js","./manifest.webmanifest","./IMG-20261207-WA0041.jpg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
