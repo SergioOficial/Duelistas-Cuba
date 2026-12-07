@@ -1,4 +1,4 @@
-name: Verificar Duelistas de Cuba
+name: Verificar Duelistas de Cuba (revisión)
 
 on:
   push:
