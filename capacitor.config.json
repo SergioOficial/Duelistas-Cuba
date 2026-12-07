@@ -1,0 +1,8 @@
+{
+  "appId": "com.sergiooficial.duelistascuba",
+  "appName": "Duelistas de Cuba",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
