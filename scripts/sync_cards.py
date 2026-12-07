@@ -67,9 +67,16 @@ def main():
     for card in cards:
         groups.setdefault(category(card), []).append(card)
 
+    if isinstance(version, list):
+        version_info = version[0] if version and isinstance(version[0], dict) else {}
+    elif isinstance(version, dict):
+        version_info = version
+    else:
+        version_info = {}
+
     result = {
         "source": "YGOPRODeck API v7",
-        "database_version": version.get("database_version"),
+        "database_version": version_info.get("database_version") or version_info.get("version"),
         "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "total": len(cards),
         "categories": {key: len(value) for key, value in sorted(groups.items())},
