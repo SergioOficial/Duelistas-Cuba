@@ -2,10 +2,6 @@ name: Actualizar base de cartas
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "scripts/sync_cards.py"
-      - ".github/workflows/card-database.yml"
   schedule:
     - cron: "23 7 * * 1"
 
