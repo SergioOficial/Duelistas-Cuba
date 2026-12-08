@@ -57,7 +57,7 @@ jobs:
         run: |
           npx cap add android
           mkdir -p android/app/src/main/java/com/sergiodev/YuGiOhCU
-          cat > android/app/src/main/java/com/sergiooficial/duelistascuba/MainActivity.java <<'JAVA'
+          cat > android/app/src/main/java/com/sergiodev/YuGiOhCU/MainActivity.java <<'JAVA'
           package com.sergiodev.YuGiOhCU;
           import com.getcapacitor.BridgeActivity;
           public class MainActivity extends BridgeActivity {
@@ -68,8 +68,8 @@ jobs:
             }
           }
           JAVA
-          cat > android/app/src/main/java/com/sergiooficial/duelistascuba/LocalLanPlugin.java <<'JAVA'
-          package com.sergiooficial.duelistascuba;
+          cat > android/app/src/main/java/com/sergiodev/YuGiOhCU/LocalLanPlugin.java <<'JAVA'
+          package com.sergiodev.YuGiOhCU;
           import com.getcapacitor.*;
           import com.getcapacitor.annotation.*;
           import java.io.*;
