@@ -1,0 +1,9 @@
+{
+  "announcement": "¡Bienvenido a Duelistas de Cuba! Mantén el juego conectado de vez en cuando para recibir nuevos contenidos y mejoras sin reinstalar la APK.",
+  "announcements": [
+    {
+      "title": "Base de cartas incluida",
+      "text": "La APK incorpora el catálogo descargado durante la compilación. La biblioteca abre las cartas desde el almacenamiento local."
+    }
+  ]
+}
