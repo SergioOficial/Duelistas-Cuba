@@ -8,9 +8,9 @@ La portada incluye el SVG original **SERGIO DEV** reutilizado desde [CubaLife-Si
 
 ## 📲 Instalar en Android
 
-<a href="https://github.com/SergioOficial/Duelistas-Cuba/releases/download/v0.1.0-beta.1/Duelistas-de-Cuba.apk"><img src="https://img.shields.io/badge/⬇️_DESCARGAR_APK-Instalar_en_Android-28a745?style=for-the-badge&logo=android&logoColor=white" alt="Descargar e instalar Duelistas de Cuba para Android"></a>
+<a href="https://github.com/SergioOficial/Duelistas-Cuba/releases/download/v0.1.0-beta.2/Duelistas-de-Cuba.apk"><img src="https://img.shields.io/badge/⬇️_DESCARGAR_APK-Instalar_en_Android-28a745?style=for-the-badge&logo=android&logoColor=white" alt="Descargar e instalar Duelistas de Cuba para Android"></a>
 
-**[⬇️ DESCARGAR DUELISTAS DE CUBA (APK)](https://github.com/SergioOficial/Duelistas-Cuba/releases/download/v0.1.0-beta.1/Duelistas-de-Cuba.apk)**
+**[⬇️ DESCARGAR DUELISTAS DE CUBA (APK)](https://github.com/SergioOficial/Duelistas-Cuba/releases/download/v0.1.0-beta.2/Duelistas-de-Cuba.apk)**
 
 También puedes consultar [todas las versiones y sus archivos](https://github.com/SergioOficial/Duelistas-Cuba/releases). Esta es una beta de depuración: Android puede pedirte autorización para instalar aplicaciones descargadas desde el navegador.
 
@@ -28,7 +28,7 @@ El workflow **Android APK - Primer lanzamiento** genera una APK instalable media
 1. Abre la pestaña **Actions** del repositorio.
 2. Selecciona **Android APK - Primer lanzamiento**.
 3. Pulsa **Run workflow** en la rama `main`.
-4. Al terminar, la ejecución guarda el archivo `Duelistas-de-Cuba.apk` como artefacto y publica la primera versión beta `v0.1.0-beta.1` en **Releases**.
+4. Al terminar, la ejecución guarda el archivo `Duelistas-de-Cuba.apk` como artefacto y publica la primera versión beta `v0.1.0-beta.2` en **Releases**.
 5. Descarga `Duelistas-de-Cuba.apk` desde esa publicación e instálala en Android permitiendo la instalación desde esa fuente.
 
 También se compila automáticamente cuando se publica una etiqueta `v*`. Esta primera APK es de depuración para pruebas; no usa todavía una clave privada de firma de producción. No la distribuyas como versión estable.
@@ -51,13 +51,18 @@ Este proyecto ya permite jugar una partida individual básica, pero todavía **n
 La campaña tiene ahora más capítulos narrativos, pero aún faltan barrios explorables, NPC con mazos y diálogos propios, recompensas reales y progresión persistente. El primer APK es una beta de prueba, no una versión final.
 
 ## Base de cartas
-La biblioteca intenta cargar primero `assets/data/cards.json`, luego la API de [YGOPRODeck](https://ygoprodeck.com/api-guide/) y, si no hay conexión, usa un conjunto de muestra. Ejecuta:
+La APK Android incorpora `assets/data/cards.json`: el workflow descarga el catálogo completo de YGOPRODeck durante la compilación y lo empaqueta dentro de la aplicación. Así, la biblioteca no necesita descargar el catálogo al abrirse. Las ilustraciones conservan sus direcciones de origen y pueden necesitar conexión la primera vez. La versión web intenta cargar el archivo local si está publicado; de lo contrario usa la API y un conjunto de muestra. Ejecuta:
 
 ```bash
 python scripts/sync_cards.py --output assets/data/cards.json
 ```
 
-El workflow programado descarga el catálogo completo como artefacto de GitHub Actions. El artefacto no se publica automáticamente en GitHub Pages.
+El workflow Android genera la base dentro de la APK. El workflow programado también guarda una copia como artefacto de GitHub Actions.
+
+## Sistema de parches
+La aplicación consulta `patches/manifest.json` al iniciar y permite buscar actualizaciones desde **Descargas → Actualizaciones y parches**. Los paquetes JSON se guardan en el dispositivo y pueden añadir avisos y contenido sin reinstalar la APK. Si no hay conexión, se conservan los parches ya descargados.
+
+Identificador Android: `com.sergiodev.YuGiOhCU`.
 
 ## Verificación
 GitHub Actions comprueba sintaxis de JavaScript/Python y estructura del proyecto. Un workflow verde no sustituye las pruebas reales en navegador y en dos móviles.
