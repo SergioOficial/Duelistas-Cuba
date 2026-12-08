@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "patches": [
+    {
+      "version": 1,
+      "name": "Primer paquete de Duelistas",
+      "description": "Avisos y contenido adicional para el juego.",
+      "file": "patch-001.json"
+    }
+  ]
+}
