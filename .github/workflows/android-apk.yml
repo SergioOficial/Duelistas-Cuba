@@ -38,6 +38,10 @@ jobs:
         with:
           packages: platform-tools platforms;android-36 build-tools;36.0.0
 
+      - name: Descargar la base completa de cartas para incluirla en la APK
+        run: |
+          python3 scripts/sync_cards.py --output assets/data/cards.json
+
       - name: Preparar archivos web
         run: |
           mkdir -p www
@@ -52,9 +56,9 @@ jobs:
       - name: Generar proyecto Android con servidor LAN nativo
         run: |
           npx cap add android
-          mkdir -p android/app/src/main/java/com/sergiooficial/duelistascuba
+          mkdir -p android/app/src/main/java/com/sergiodev/YuGiOhCU
           cat > android/app/src/main/java/com/sergiooficial/duelistascuba/MainActivity.java <<'JAVA'
-          package com.sergiooficial.duelistascuba;
+          package com.sergiodev.YuGiOhCU;
           import com.getcapacitor.BridgeActivity;
           public class MainActivity extends BridgeActivity {
             @Override
@@ -249,12 +253,12 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v0.1.0-beta.1' }}
-          name: Duelistas de Cuba v0.1.0-beta.1
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v0.1.0-beta.2' }}
+          name: Duelistas de Cuba v0.1.0-beta.2
           body: |
             ## Primer APK de Duelistas de Cuba
 
-            Primera versión beta instalable para Android, generada automáticamente con GitHub Actions.
+            Versión beta con la base completa de cartas incluida en la APK, sistema de parches remotos y paquete Android actualizado.
 
             Incluye presentación SERGIO DEV al iniciar, navegación inferior por secciones, biblioteca descargable y reanudable, constructor de mazos, tutorial guiado y duelo PvP LAN por Wi-Fi local.
 
