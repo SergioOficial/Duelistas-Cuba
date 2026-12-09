@@ -259,12 +259,6 @@ jobs:
           fg.alpha_composite(art,((432-360)//2,(432-360)//2))
           folder=res/"mipmap-xxxhdpi"; folder.mkdir(parents=True,exist_ok=True)
           fg.save(folder/"ic_launcher_foreground.png",optimize=True)
-          (res/"values").mkdir(parents=True,exist_ok=True)
-          colors=res/"values/colors.xml"
-          color_text=colors.read_text() if colors.exists() else '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n</resources>\n'
-          if "ic_launcher_background" not in color_text:
-              color_text=color_text.replace("</resources>",'    <color name="ic_launcher_background">#241044</color>\n</resources>')
-          colors.write_text(color_text)
           adaptive=res/"mipmap-anydpi-v26"; adaptive.mkdir(parents=True,exist_ok=True)
           xml='<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>\n'
           (adaptive/"ic_launcher.xml").write_text(xml)
