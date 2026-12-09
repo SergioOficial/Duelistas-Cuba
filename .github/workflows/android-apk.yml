@@ -259,8 +259,8 @@ jobs:
           import re
           gradle = Path("android/app/build.gradle")
           text = gradle.read_text()
-          text, code_count = re.subn(r"versionCode\\s+\\d+", "versionCode 101", text, count=1)
-          text, name_count = re.subn(r'versionName\\s+["\\'][^"\\']+["\\']', 'versionName "1.0.1-beta"', text, count=1)
+          text, code_count = re.subn(r"versionCode\s+\d+", "versionCode 101", text, count=1)
+          text, name_count = re.subn(r"versionName\s+['\"][^'\"]+['\"]", 'versionName "1.0.1-beta"', text, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit("No se pudo actualizar versionCode/versionName de Android.")
           gradle.write_text(text)
