@@ -16,16 +16,16 @@ TRANSLATE_API = "https://translate.googleapis.com/translate_a/single"
 USER_AGENT = "DuelistasDeCuba/1.1 (offline card database)"
 CACHE = Path(".cache/translations-es.json")
 
-def request_json(url: str, timeout=120):
+def request_json(url: str, timeout=120, attempts=4):
     last = None
-    for attempt in range(4):
+    for attempt in range(attempts):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=timeout) as response:
                 return json.loads(response.read().decode("utf-8"))
         except Exception as exc:
             last = exc
-            if attempt < 3:
+            if attempt < attempts - 1:
                 time.sleep(2 ** attempt)
     raise RuntimeError(str(last))
 
@@ -44,7 +44,7 @@ def category(card):
 def translate(text):
     if not text or not text.strip(): return text or ""
     query = urllib.parse.urlencode({"client":"gtx","sl":"en","tl":"es","dt":"t","q":text})
-    result = request_json(TRANSLATE_API + "?" + query, timeout=35)
+    result = request_json(TRANSLATE_API + "?" + query, timeout=12, attempts=2)
     translated = "".join(part[0] for part in result[0] if part and part[0])
     if not translated.strip():
         raise ValueError("respuesta de traducción vacía")
@@ -87,11 +87,12 @@ def main():
     unique = list(dict.fromkeys(str(c.get("desc") or "") for c in cards if c.get("desc")))
     translated = load_cache()
     pending = [value for value in unique if value not in translated]
-    print(f"Catálogo: {len(cards):,} cartas. Traducciones guardadas: {len(unique)-len(pending):,}; pendientes: {len(pending):,}.", flush=True)
+    batch = pending[:300]
+    print(f"Catálogo: {len(cards):,} cartas. Traducciones guardadas: {len(unique)-len(pending):,}; pendientes: {len(pending):,}. Se procesarán {len(batch):,} en esta compilación.", flush=True)
 
     failures = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(args.workers, 8))) as pool:
-        futures = {pool.submit(translate, value): value for value in pending}
+        futures = {pool.submit(translate, value): value for value in batch}
         completed = 0
         for future in concurrent.futures.as_completed(futures):
             source = futures[future]
