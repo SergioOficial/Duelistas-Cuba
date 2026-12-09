@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const BASE="https://raw.githubusercontent.com/SergioOficial/Duelistas-Cuba/main/patches/";
-const KEY="duelistas-cuba-patches-v1",VERSION="0.1.0-beta.2";
+const KEY="duelistas-cuba-patches-v1",VERSION="1.0.1-beta";
 const $=id=>document.getElementById(id);
 let state={version:0,items:[],announcements:[],cards:[]};
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||"null")||state}catch{return state}}
