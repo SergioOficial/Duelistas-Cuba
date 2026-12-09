@@ -259,8 +259,8 @@ jobs:
           import re
           gradle = Path("android/app/build.gradle")
           text = gradle.read_text()
-          text, code_count = re.subn(r"versionCode\s+\d+", "versionCode 101", text, count=1)
-          text, name_count = re.subn(r"versionName\s+['\"][^'\"]+['\"]", 'versionName "1.0.1-beta"', text, count=1)
+          text, code_count = re.subn(r"versionCode\s+\d+", "versionCode 102", text, count=1)
+          text, name_count = re.subn(r"versionName\s+['\"][^'\"]+['\"]", 'versionName "1.0.2-beta"', text, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit("No se pudo actualizar versionCode/versionName de Android.")
           gradle.write_text(text)
@@ -293,16 +293,69 @@ jobs:
           (adaptive/"ic_launcher_round.xml").write_text(xml)
           PY
 
-      - name: Compilar APK de depuración instalable"
+      - name: Preparar firma permanente de Android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              echo "Falta el secreto requerido: $name. Añádelo en Settings > Secrets and variables > Actions."
+              exit 1
+            fi
+          done
+          KEYSTORE_PATH="$RUNNER_TEMP/duelistas-release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          keytool -list -keystore "$KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
+          echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/build.gradle")
+          s = p.read_text()
+          if "signingConfigs {" not in s:
+              m = re.search(r"(?m)^\\s*buildTypes\\s*\\{", s)
+              if not m:
+                  raise SystemExit("No se encontró android.buildTypes en build.gradle")
+              block = '''    signingConfigs {
+                  release {
+                      storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }
+
+          '''
+              s = s[:m.start()] + block + s[m.start():]
+          m = re.search(r"(?ms)(buildTypes\\s*\\{\\s*release\\s*\\{)(.*?)(\\n\\s*\\})", s)
+          if not m:
+              raise SystemExit("No se encontró buildTypes.release en build.gradle")
+          body = m.group(2)
+          if "signingConfig" not in body:
+              body += "\\n            signingConfig signingConfigs.release\\n"
+          s = s[:m.start(2)] + body + s[m.end(2):]
+          p.write_text(s)
+          PY
+
+      - name: Compilar APK Android firmada de lanzamiento
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/duelistas-release.jks
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon assembleRelease
 
       - name: Preparar APK
         run: |
           mkdir -p release
-          cp android/app/build/outputs/apk/debug/app-debug.apk release/Duelistas-de-Cuba.apk
+          cp android/app/build/outputs/apk/release/app-release.apk release/Duelistas-de-Cuba.apk
 
       - name: Guardar APK como artefacto
         uses: actions/upload-artifact@v4
@@ -312,21 +365,21 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publicar primer lanzamiento en GitHub Releases
+      - name: Publicar beta firmada en GitHub Releases
         if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.1-beta' }}
-          name: Duelistas de Cuba v1.0.1-beta
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.2-beta' }}
+          name: Duelistas de Cuba v1.0.2-beta
           body: |
-            ## Duelistas de Cuba 1.0.1-beta — beta pública
+            ## Duelistas de Cuba 1.0.2-beta — beta pública
 
             - Música ambiental original sintetizada dentro del juego, sin archivos musicales ni conexión a Internet.
             - Base de cartas incluida dentro del APK; se reutiliza la copia en caché para evitar descargar y traducir todo en cada compilación.
             - Sistema de parches remotos para añadir contenido después de instalar.
             - Presentación SERGIO DEV, biblioteca, constructor de mazos, tutorial y duelo LAN.
 
-            **Aviso:** esta compilación es una APK de depuración. Para distribuir actualizaciones públicas que se instalen encima de otras versiones se necesita firmar todas las APK con la misma clave privada permanente. El duelo LAN continúa usando el motor simplificado y no implementa todos los efectos ni todas las reglas oficiales.
+            **Firma:** APK de lanzamiento firmada con la clave permanente configurada en los secretos del repositorio. Conserva esa clave para futuras actualizaciones. El duelo LAN continúa usando el motor simplificado y no implementa todos los efectos ni todas las reglas oficiales.
           files: release/Duelistas-de-Cuba.apk
           draft: false
           prerelease: true
