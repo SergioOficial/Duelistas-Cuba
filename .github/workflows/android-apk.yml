@@ -41,19 +41,36 @@ jobs:
       - name: Restaurar traducciones guardadas
         uses: actions/cache@v4
         with:
-          path: .cache/translations-es.json
-          key: duelistas-traducciones-${{ runner.os }}-${{ hashFiles('scripts/sync_cards.py') }}
+          path: |
+            .cache/translations-es.json
+            assets/data/cards.json
+          key: duelistas-datos-${{ runner.os }}-${{ hashFiles('scripts/sync_cards.py') }}
           restore-keys: |
-            duelistas-traducciones-${{ runner.os }}-
+            duelistas-datos-${{ runner.os }}-
 
-      - name: Descargar la base completa de cartas para incluirla en la APK
+      - name: Preparar base de cartas sin repetir descargas innecesarias
         run: |
-          python3 scripts/sync_cards.py --output assets/data/cards.json
+          mkdir -p assets/data
+          if [ -s assets/data/cards.json ]; then
+            echo "Se reutiliza la base de cartas restaurada desde caché."
+          else
+            python3 scripts/sync_cards.py --output assets/data/cards.json
+          fi
+          test -s assets/data/cards.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          data=json.loads(Path("assets/data/cards.json").read_text(encoding="utf-8"))
+          cards=data.get("data", data.get("cards", []))
+          if not isinstance(cards, list) or not cards:
+              raise SystemExit("La base de cartas está vacía; se cancela la compilación.")
+          print(f"Se incluirán {len(cards):,} cartas en la APK.")
+          PY
 
       - name: Preparar archivos web
         run: |
           mkdir -p www
-          cp index.html styles.css app.js advanced.js downloads.js lan-bridge.js sw.js manifest.webmanifest IMG-20261207-WA0041.jpg www/
+          cp index.html styles.css app.js advanced.js downloads.js lan-bridge.js music.js sw.js manifest.webmanifest IMG-20261207-WA0041.jpg www/
           if [ -d assets ]; then cp -R assets www/assets; fi
 
       - name: Instalar Capacitor y preparar puente LAN
@@ -237,6 +254,17 @@ jobs:
           manifest.write_text(source)
           PY
           npx cap sync android
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          gradle = Path("android/app/build.gradle")
+          text = gradle.read_text()
+          text, code_count = re.subn(r"versionCode\\s+\\d+", "versionCode 101", text, count=1)
+          text, name_count = re.subn(r'versionName\\s+["\\'][^"\\']+["\\']', 'versionName "1.0.1-beta"', text, count=1)
+          if code_count != 1 or name_count != 1:
+              raise SystemExit("No se pudo actualizar versionCode/versionName de Android.")
+          gradle.write_text(text)
+          PY
 
       - name: Aplicar icono oficial de Duelistas de Cuba
         run: |
@@ -288,16 +316,17 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v0.1.0-beta.4' }}
-          name: Duelistas de Cuba v0.1.0-beta.4
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.1-beta' }}
+          name: Duelistas de Cuba v1.0.1-beta
           body: |
-            ## Primer APK de Duelistas de Cuba
+            ## Duelistas de Cuba 1.0.1-beta — beta pública
 
-            Versión beta con la base completa de cartas incluida en la APK, sistema de parches remotos y paquete Android actualizado.
+            - Música ambiental original sintetizada dentro del juego, sin archivos musicales ni conexión a Internet.
+            - Base de cartas incluida dentro del APK; se reutiliza la copia en caché para evitar descargar y traducir todo en cada compilación.
+            - Sistema de parches remotos para añadir contenido después de instalar.
+            - Presentación SERGIO DEV, biblioteca, constructor de mazos, tutorial y duelo LAN.
 
-            Incluye presentación SERGIO DEV al iniciar, navegación inferior por secciones, biblioteca descargable y reanudable, constructor de mazos, tutorial guiado y duelo PvP LAN por Wi-Fi local.
-
-            **Aviso:** es una beta. El duelo LAN sincroniza las acciones básicas de ambos jugadores; no implementa todos los efectos ni todas las reglas oficiales. El APK es de depuración y no está firmado con una clave de publicación permanente.
+            **Aviso:** esta compilación es una APK de depuración. Para distribuir actualizaciones públicas que se instalen encima de otras versiones se necesita firmar todas las APK con la misma clave privada permanente. El duelo LAN continúa usando el motor simplificado y no implementa todos los efectos ni todas las reglas oficiales.
           files: release/Duelistas-de-Cuba.apk
           draft: false
           prerelease: true
