@@ -317,7 +317,7 @@ jobs:
           p = Path("android/app/build.gradle")
           s = p.read_text()
           if "signingConfigs {" not in s:
-              m = re.search(r"(?m)^\\s*buildTypes\\s*\\{", s)
+              m = re.search(r"(?m)^\s*buildTypes\s*\{", s)
               if not m:
                   raise SystemExit("No se encontró android.buildTypes en build.gradle")
               block = '''    signingConfigs {
@@ -331,12 +331,12 @@ jobs:
 
           '''
               s = s[:m.start()] + block + s[m.start():]
-          m = re.search(r"(?ms)(buildTypes\\s*\\{\\s*release\\s*\\{)(.*?)(\\n\\s*\\})", s)
+          m = re.search(r"(?ms)(buildTypes\s*\{\s*release\s*\{)(.*?)(\n\s*\})", s)
           if not m:
               raise SystemExit("No se encontró buildTypes.release en build.gradle")
           body = m.group(2)
           if "signingConfig" not in body:
-              body += "\\n            signingConfig signingConfigs.release\\n"
+              body += "\n            signingConfig signingConfigs.release\n"
           s = s[:m.start(2)] + body + s[m.end(2):]
           p.write_text(s)
           PY
