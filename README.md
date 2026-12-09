@@ -8,9 +8,9 @@ La portada incluye el SVG original **SERGIO DEV** reutilizado desde [CubaLife-Si
 
 ## 📲 Instalar en Android
 
-<a href="https://github.com/SergioOficial/Duelistas-Cuba/releases/download/v0.1.0-beta.2/Duelistas-de-Cuba.apk"><img src="https://img.shields.io/badge/⬇️_DESCARGAR_APK-Instalar_en_Android-28a745?style=for-the-badge&logo=android&logoColor=white" alt="Descargar e instalar Duelistas de Cuba para Android"></a>
+<a href="https://github.com/SergioOficial/Duelistas-Cuba/releases/download/v0.1.0-beta.3/Duelistas-de-Cuba.apk"><img src="https://img.shields.io/badge/⬇️_DESCARGAR_APK-Instalar_en_Android-28a745?style=for-the-badge&logo=android&logoColor=white" alt="Descargar e instalar Duelistas de Cuba para Android"></a>
 
-**[⬇️ DESCARGAR DUELISTAS DE CUBA (APK)](https://github.com/SergioOficial/Duelistas-Cuba/releases/download/v0.1.0-beta.2/Duelistas-de-Cuba.apk)**
+**[⬇️ DESCARGAR DUELISTAS DE CUBA (APK)](https://github.com/SergioOficial/Duelistas-Cuba/releases/download/v0.1.0-beta.3/Duelistas-de-Cuba.apk)**
 
 También puedes consultar [todas las versiones y sus archivos](https://github.com/SergioOficial/Duelistas-Cuba/releases). Esta es una beta de depuración: Android puede pedirte autorización para instalar aplicaciones descargadas desde el navegador.
 
@@ -28,7 +28,7 @@ El workflow **Android APK - Primer lanzamiento** genera una APK instalable media
 1. Abre la pestaña **Actions** del repositorio.
 2. Selecciona **Android APK - Primer lanzamiento**.
 3. Pulsa **Run workflow** en la rama `main`.
-4. Al terminar, la ejecución guarda el archivo `Duelistas-de-Cuba.apk` como artefacto y publica la primera versión beta `v0.1.0-beta.2` en **Releases**.
+4. Al terminar, la ejecución guarda el archivo `Duelistas-de-Cuba.apk` como artefacto y publica la primera versión beta `v0.1.0-beta.3` en **Releases**.
 5. Descarga `Duelistas-de-Cuba.apk` desde esa publicación e instálala en Android permitiendo la instalación desde esa fuente.
 
 También se compila automáticamente cuando se publica una etiqueta `v*`. Esta primera APK es de depuración para pruebas; no usa todavía una clave privada de firma de producción. No la distribuyas como versión estable.
