@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Descarga el catálogo completo y prepara descripciones en español para uso sin conexión."""
+"""Descarga el catálogo completo y prepara descripciones en español sin bloquear el APK por fallos aislados."""
 import argparse
 import concurrent.futures
 import json
@@ -13,12 +13,21 @@ from pathlib import Path
 API = "https://db.ygoprodeck.com/api/v7/cardinfo.php"
 VERSION_API = "https://db.ygoprodeck.com/api/v7/checkDBVer.php"
 TRANSLATE_API = "https://translate.googleapis.com/translate_a/single"
-USER_AGENT = "DuelistasDeCuba/1.0 (offline card database)"
+USER_AGENT = "DuelistasDeCuba/1.1 (offline card database)"
+CACHE = Path(".cache/translations-es.json")
 
-def request_json(url: str):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=120) as response:
-        return json.loads(response.read().decode("utf-8"))
+def request_json(url: str, timeout=120):
+    last = None
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except Exception as exc:
+            last = exc
+            if attempt < 3:
+                time.sleep(2 ** attempt)
+    raise RuntimeError(str(last))
 
 def category(card):
     kind = (card.get("type") or "").lower()
@@ -35,56 +44,69 @@ def category(card):
 def translate(text):
     if not text or not text.strip(): return text or ""
     query = urllib.parse.urlencode({"client":"gtx","sl":"en","tl":"es","dt":"t","q":text})
-    url = TRANSLATE_API + "?" + query
-    last = None
-    for attempt in range(5):
-        try:
-            result = request_json(url)
-            translated = "".join(part[0] for part in result[0] if part and part[0])
-            if translated.strip(): return translated
-            raise ValueError("respuesta de traducción vacía")
-        except Exception as exc:
-            last = exc
-            time.sleep(0.7 * (attempt + 1))
-    raise RuntimeError(str(last))
+    result = request_json(TRANSLATE_API + "?" + query, timeout=35)
+    translated = "".join(part[0] for part in result[0] if part and part[0])
+    if not translated.strip():
+        raise ValueError("respuesta de traducción vacía")
+    return translated
+
+def load_cache():
+    try:
+        value = json.loads(CACHE.read_text(encoding="utf-8"))
+        return value if isinstance(value, dict) else {}
+    except Exception:
+        return {}
+
+def save_cache(cache):
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    temp = CACHE.with_suffix(".tmp")
+    temp.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    os.replace(temp, CACHE)
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="assets/data/cards.json")
-    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--workers", type=int, default=6)
     args = parser.parse_args()
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
 
     print("Consultando versión de la base…", flush=True)
-    try: version = request_json(VERSION_API)
+    try:
+        version = request_json(VERSION_API, timeout=30)
     except Exception as exc:
         print(f"Aviso: no se pudo consultar la versión: {exc}", flush=True)
         version = {}
 
     print("Descargando catálogo completo…", flush=True)
-    payload = request_json(API)
+    payload = request_json(API, timeout=180)
     cards = payload.get("data")
     if not isinstance(cards, list) or not cards:
         raise RuntimeError("La API no devolvió un catálogo válido.")
 
     unique = list(dict.fromkeys(str(c.get("desc") or "") for c in cards if c.get("desc")))
-    print(f"Traduciendo {len(unique):,} descripciones al español…", flush=True)
-    translated, failures = {}, []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(args.workers, 12))) as pool:
-        futures = {pool.submit(translate, value): value for value in unique}
+    translated = load_cache()
+    pending = [value for value in unique if value not in translated]
+    print(f"Catálogo: {len(cards):,} cartas. Traducciones guardadas: {len(unique)-len(pending):,}; pendientes: {len(pending):,}.", flush=True)
+
+    failures = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(args.workers, 8))) as pool:
+        futures = {pool.submit(translate, value): value for value in pending}
         completed = 0
         for future in concurrent.futures.as_completed(futures):
             source = futures[future]
             completed += 1
-            try: translated[source] = future.result()
-            except Exception as exc: failures.append((source, str(exc)))
-            if completed % 250 == 0 or completed == len(futures):
-                print(f"Traducciones: {completed:,}/{len(futures):,} · errores: {len(failures)}", flush=True)
+            try:
+                translated[source] = future.result()
+            except Exception as exc:
+                failures.append((source, str(exc)))
+                # No se cancela el lanzamiento por un proveedor de traducción inestable.
+                translated[source] = source
+            if completed % 100 == 0 or completed == len(futures):
+                print(f"Traducciones procesadas: {completed:,}/{len(futures):,} · pendientes sin traducir: {len(failures)}", flush=True)
+                save_cache(translated)
 
-    if failures:
-        raise RuntimeError(f"No se pudieron traducir {len(failures)} descripciones. Se cancela la compilación para no incluir textos incompletos. Ejemplo: {failures[0][1]}")
-
+    save_cache(translated)
     groups = {}
     for card in cards:
         groups.setdefault(category(card), []).append(card)
@@ -98,6 +120,7 @@ def main():
         "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "total": len(cards),
         "description_language": "es",
+        "translation_fallback_count": len(failures),
         "categories": {key: len(value) for key, value in sorted(groups.items())},
         "data": cards
     }
@@ -105,11 +128,12 @@ def main():
     temp.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     os.replace(temp, output)
     size = output.stat().st_size / (1024 * 1024)
-    print(f"Base lista: {len(cards):,} cartas, {len(translated):,} descripciones traducidas, {size:.1f} MB.", flush=True)
+    print(f"Base lista: {len(cards):,} cartas, {len(unique)-len(failures):,} descripciones traducidas o guardadas, {len(failures):,} con texto original de respaldo, {size:.1f} MB.", flush=True)
     return 0
 
 if __name__ == "__main__":
-    try: raise SystemExit(main())
+    try:
+        raise SystemExit(main())
     except Exception as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         raise SystemExit(1)
