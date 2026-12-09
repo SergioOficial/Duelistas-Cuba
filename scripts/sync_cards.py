@@ -100,8 +100,7 @@ def main():
                 translated[source] = future.result()
             except Exception as exc:
                 failures.append((source, str(exc)))
-                # No se cancela el lanzamiento por un proveedor de traducción inestable.
-                translated[source] = source
+                # No se cancela el lanzamiento; el texto original será respaldo y se reintentará en la próxima compilación.
             if completed % 100 == 0 or completed == len(futures):
                 print(f"Traducciones procesadas: {completed:,}/{len(futures):,} · pendientes sin traducir: {len(failures)}", flush=True)
                 save_cache(translated)
