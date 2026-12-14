@@ -9,10 +9,10 @@
   "theme_color": "#101426",
   "icons": [
     {
-      "src": "IMG-20261207-WA0041.jpg",
-      "sizes": "any",
+      "src": "assets/duelistas-icon.jpg",
+      "sizes": "128x128",
       "type": "image/jpeg",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
